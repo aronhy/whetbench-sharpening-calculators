@@ -1,0 +1,162 @@
+{
+  "schemaVersion": "1.0.0",
+  "publisher": "WhetBench (https://whetbench.com) · OMNISTACK DIGITAL LLC",
+  "canonicalToolUrl": "https://whetbench.com/calculators/grit-conversion-calculator/",
+  "progressionGapThresholdRatio": 2.5,
+  "standards": [
+    {
+      "id": "micron",
+      "label": "Microns (µm)",
+      "shortLabel": "Micron (µm)",
+      "examples": "Universal physical particle diameter anchor",
+      "unit": "µm",
+      "minGrit": 0.1,
+      "maxGrit": 300,
+      "minMicron": 0.1,
+      "maxMicron": 300
+    },
+    {
+      "id": "fepa_f",
+      "label": "FEPA-F (Bonded Stones)",
+      "shortLabel": "FEPA-F",
+      "examples": "WhetBench KS-03, Venev, Boride, European resin diamond & bonded stones",
+      "unit": "F",
+      "minGrit": 60,
+      "maxGrit": 2000,
+      "minMicron": 1.2,
+      "maxMicron": 260
+    },
+    {
+      "id": "fepa_p",
+      "label": "FEPA-P (Sandpaper)",
+      "shortLabel": "FEPA-P",
+      "examples": "European coated abrasives, wet/dry P-grade paper",
+      "unit": "P",
+      "minGrit": 60,
+      "maxGrit": 7000,
+      "minMicron": 2.0,
+      "maxMicron": 269
+    },
+    {
+      "id": "jis",
+      "label": "JIS R6001 (Japanese Stones)",
+      "shortLabel": "JIS R6001",
+      "examples": "Shapton Kuromaku, Naniwa Chosera/Pro, Suehiro",
+      "unit": "#",
+      "minGrit": 60,
+      "maxGrit": 100000,
+      "minMicron": 0.1,
+      "maxMicron": 250
+    },
+    {
+      "id": "ansi",
+      "label": "ANSI / CAMI (US Grit)",
+      "shortLabel": "ANSI / CAMI",
+      "examples": "Norton, Edge Pro US ratings, Work Sharp belts/plates",
+      "unit": "",
+      "minGrit": 60,
+      "maxGrit": 5000,
+      "minMicron": 1.0,
+      "maxMicron": 268
+    },
+    {
+      "id": "venev",
+      "label": "Venev OCB / Resin (FEPA-F)",
+      "shortLabel": "Venev Resin",
+      "examples": "Venev Orion, Dragon, Centaur 1\"×6\" GOST micron bands",
+      "unit": "F",
+      "minGrit": 80,
+      "maxGrit": 2000,
+      "minMicron": 0.75,
+      "maxMicron": 180
+    },
+    {
+      "id": "us_mesh",
+      "label": "US Mesh (Diamond Plates / Paste)",
+      "shortLabel": "US Mesh",
+      "examples": "Atoma, SHARPAL, DMT plates & diamond lapping mesh",
+      "unit": "mesh",
+      "minGrit": 60,
+      "maxGrit": 100000,
+      "minMicron": 0.1,
+      "maxMicron": 250
+    }
+  ],
+  "calibrationCurves": {
+    "fepa_f": [
+      [60, 260], [70, 218], [80, 185], [90, 154], [100, 129],
+      [120, 109], [150, 82], [180, 69], [220, 58], [240, 44.5],
+      [280, 36.5], [320, 29.2], [360, 22.8], [400, 17.3], [500, 12.8],
+      [600, 9.3], [800, 6.5], [1000, 4.5], [1200, 3.0], [1500, 2.0],
+      [2000, 1.2]
+    ],
+    "fepa_p": [
+      [60, 269], [80, 201], [100, 162], [120, 125], [150, 100],
+      [180, 82], [220, 68], [240, 58.5], [280, 52.2], [320, 46.2],
+      [360, 40.5], [400, 35.0], [500, 30.2], [600, 25.8], [800, 21.8],
+      [1000, 18.3], [1200, 15.3], [1500, 12.6], [2000, 10.3], [2500, 8.4],
+      [3000, 7.0], [4000, 5.0], [5000, 3.0], [7000, 2.0]
+    ],
+    "jis": [
+      [60, 250], [80, 180], [100, 150], [120, 125], [150, 92],
+      [180, 79], [220, 63], [240, 57], [280, 48], [320, 40],
+      [400, 30], [500, 25], [600, 20], [800, 18], [1000, 14.7],
+      [1200, 12], [1500, 10], [2000, 7.5], [3000, 5.0], [4000, 3.5],
+      [5000, 2.8], [6000, 2.2], [8000, 1.5], [10000, 1.2], [12000, 1.0],
+      [15000, 0.8], [30000, 0.5], [50000, 0.25], [100000, 0.1]
+    ],
+    "ansi": [
+      [60, 268], [80, 190], [100, 140], [120, 115], [150, 92],
+      [180, 78], [220, 66], [240, 53.5], [280, 44], [320, 36],
+      [360, 28.8], [400, 23.6], [500, 19.7], [600, 16.0], [800, 12.2],
+      [1000, 9.2], [1200, 6.5], [1500, 4.5], [2000, 3.0], [2500, 2.0],
+      [3000, 1.5], [5000, 1.0]
+    ],
+    "venev": [
+      [80, 180], [100, 142.5], [150, 90], [240, 45], [400, 17],
+      [800, 6], [1200, 2.5], [1500, 1.5], [2000, 0.75]
+    ],
+    "us_mesh": [
+      [60, 250], [80, 180], [100, 150], [120, 125], [140, 105],
+      [170, 90], [200, 75], [230, 63], [270, 53], [325, 45],
+      [400, 38], [500, 30], [600, 25], [800, 18], [1200, 9],
+      [1800, 8], [3000, 6], [4000, 4.5], [8000, 3], [14000, 1.0],
+      [30000, 0.5], [50000, 0.25], [100000, 0.1]
+    ]
+  },
+  "venevBands": [
+    { "fepa": 80, "gost": "200/160 µm", "midMicron": 180, "binder": "OSB Resin" },
+    { "fepa": 100, "gost": "160/125 µm", "midMicron": 142.5, "binder": "OSB Resin" },
+    { "fepa": 150, "gost": "100/80 µm", "midMicron": 90, "binder": "OSB Resin" },
+    { "fepa": 240, "gost": "50/40 µm", "midMicron": 45, "binder": "OSB Resin" },
+    { "fepa": 400, "gost": "20/14 µm", "midMicron": 17, "binder": "OSB / OCB" },
+    { "fepa": 800, "gost": "7/5 µm", "midMicron": 6, "binder": "OCB Resin" },
+    { "fepa": 1200, "gost": "3/2 µm", "midMicron": 2.5, "binder": "OCB Resin" },
+    { "fepa": 1500, "gost": "2/1 µm", "midMicron": 1.5, "binder": "OCB Resin" },
+    { "fepa": 2000, "gost": "1/0 µm", "midMicron": 0.75, "binder": "OCB Resin" }
+  ],
+  "referenceTable": [
+    { "microns": 260, "category": "coarse", "fepaF": "F60", "fepaP": "P60", "jis": "#60", "ansi": "60", "venev": "—", "usMesh": "60 mesh", "typicalUse": "Heavy chip repair, thinning broken tips" },
+    { "microns": 180, "category": "coarse", "fepaF": "F80", "fepaP": "P80–P100", "jis": "#80", "ansi": "80", "venev": "F80 (200/160)", "usMesh": "80 mesh", "typicalUse": "Aggressive reprofiling on thick blades" },
+    { "microns": 125, "category": "coarse", "fepaF": "F100", "fepaP": "P120", "jis": "#120", "ansi": "120", "venev": "F100 (160/125)", "usMesh": "120 mesh", "typicalUse": "Stone flattening & severe bevel resets" },
+    { "microns": 105, "category": "coarse", "fepaF": "F120", "fepaP": "P150", "jis": "#140", "ansi": "140", "venev": "—", "usMesh": "140 mesh", "typicalUse": "Atoma 140 lapping plate & bevel repair" },
+    { "microns": 82, "category": "coarse", "fepaF": "F150", "fepaP": "P180", "jis": "#180", "ansi": "180", "venev": "F150 (100/80)", "usMesh": "180 mesh", "typicalUse": "Fast reprofiling on M390 / S90V / MagnaCut" },
+    { "microns": 58, "category": "coarse", "fepaF": "F220", "fepaP": "P240", "jis": "#240", "ansi": "220–240", "venev": "—", "usMesh": "250 mesh", "typicalUse": "Coarse edge setting on very dull knives" },
+    { "microns": 45, "category": "medium", "fepaF": "F240", "fepaP": "P320", "jis": "#300–#320", "ansi": "280", "venev": "F240 (50/40)", "usMesh": "325 mesh", "typicalUse": "SHARPAL 325 / Work Sharp 320 apex reset" },
+    { "microns": 36.5, "category": "medium", "fepaF": "F280", "fepaP": "P400", "jis": "#350", "ansi": "320", "venev": "—", "usMesh": "400 mesh", "typicalUse": "Coarse transition stone erasing F150 scratches" },
+    { "microns": 30, "category": "medium", "fepaF": "F320", "fepaP": "P500", "jis": "#400", "ansi": "360", "venev": "—", "usMesh": "500 mesh", "typicalUse": "Standard JIS #400 coarse kitchen stone" },
+    { "microns": 23, "category": "medium", "fepaF": "F360", "fepaP": "P700", "jis": "#550", "ansi": "400", "venev": "—", "usMesh": "650 mesh", "typicalUse": "Medium shaping & fast burr formation" },
+    { "microns": 18, "category": "medium", "fepaF": "F400", "fepaP": "P1000", "jis": "#800", "ansi": "550", "venev": "F400 (20/14)", "usMesh": "800 mesh", "typicalUse": "Naniwa Chosera 800 / Venev F400 primary edge" },
+    { "microns": 14.7, "category": "medium", "fepaF": "F450", "fepaP": "P1200", "jis": "#1000", "ansi": "650", "venev": "—", "usMesh": "930 mesh", "typicalUse": "Shapton Kuromaku 1000 all-purpose kitchen stone" },
+    { "microns": 12.0, "category": "fine", "fepaF": "F500", "fepaP": "P1500", "jis": "#1200", "ansi": "800", "venev": "—", "usMesh": "1050 mesh", "typicalUse": "Refined medium toothy working bevel" },
+    { "microns": 9.3, "category": "fine", "fepaF": "F600", "fepaP": "P2200", "jis": "#1600", "ansi": "1000", "venev": "—", "usMesh": "1200 mesh", "typicalUse": "SHARPAL 1200 / DMT EF — peak EDC slicing bite" },
+    { "microns": 6.5, "category": "fine", "fepaF": "F800", "fepaP": "P3000", "jis": "#2200", "ansi": "1200", "venev": "F800 (7/5)", "usMesh": "2500 mesh", "typicalUse": "Venev F800 crisp push-cut + bite balance" },
+    { "microns": 4.5, "category": "fine", "fepaF": "F1000", "fepaP": "P4200", "jis": "#3200", "ansi": "1500", "venev": "—", "usMesh": "4000 mesh", "typicalUse": "JIS #3000 chef polish / FEPA F1000 fine stone" },
+    { "microns": 3.0, "category": "polish", "fepaF": "F1200", "fepaP": "P5000", "jis": "#4500–#5000", "ansi": "2000", "venev": "F1200 (3/2 OCB)", "usMesh": "8000 mesh", "typicalUse": "High-polish Japanese kitchen & razor-clean EDC" },
+    { "microns": 2.0, "category": "polish", "fepaF": "F1500", "fepaP": "P7000", "jis": "#6500", "ansi": "2500", "venev": "F1500 (2/1 OCB)", "usMesh": "10000 mesh", "typicalUse": "Fine mirror-sheen bevel refinement" },
+    { "microns": 1.0, "category": "polish", "fepaF": "F2000", "fepaP": "Emulsion", "jis": "#12000", "ansi": "5000", "venev": "F2000 (1/0 OCB)", "usMesh": "14000 mesh", "typicalUse": "1µm diamond strop paste/emulsion (universal deburr)" },
+    { "microns": 0.5, "category": "polish", "fepaF": "Emulsion", "fepaP": "Emulsion", "jis": "#30000", "ansi": "Emulsion", "venev": "Emulsion", "usMesh": "30000 mesh", "typicalUse": "0.5µm diamond emulsion (ultra-keen kitchen push-cut)" },
+    { "microns": 0.25, "category": "polish", "fepaF": "Emulsion", "fepaP": "Emulsion", "jis": "#50000", "ansi": "Emulsion", "venev": "Emulsion", "usMesh": "50000 mesh", "typicalUse": "0.25µm diamond spray (mirror & hair-whittling finish)" },
+    { "microns": 0.1, "category": "polish", "fepaF": "Emulsion", "fepaP": "Emulsion", "jis": "#100000", "ansi": "Emulsion", "venev": "Emulsion", "usMesh": "100000 mesh", "typicalUse": "0.1µm ultra-fine diamond emulsion (straight-razor finish)" }
+  ]
+}

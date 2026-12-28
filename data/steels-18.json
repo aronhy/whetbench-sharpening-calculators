@@ -1,0 +1,556 @@
+{
+  "schemaVersion": "1.0.0",
+  "publisher": "WhetBench (https://whetbench.com) · OMNISTACK DIGITAL LLC",
+  "canonicalToolUrl": "https://whetbench.com/calculators/steel-angle-grit-calculator/",
+  "vanadiumDiamondThresholdPct": 4.0,
+  "vickersHardnessReferenceHV": {
+    "aluminumOxide_Al2O3": 2000,
+    "chromiumOxide_Cr2O3": 2200,
+    "siliconCarbide_SiC": 2500,
+    "vanadiumCarbide_MC": 2800,
+    "cubicBoronNitride_CBN": 4500,
+    "monocrystallineDiamond": 10000
+  },
+  "steels": [
+    {
+      "id": "magnacut",
+      "name": "CPM-MagnaCut",
+      "group": "Powder Super-Steels",
+      "hrcRange": "61–64 HRC",
+      "vanadiumPct": 4.0,
+      "compositionSummary": "1.15% C · 10.7% Cr · 4.0% V · 2.0% Mo · 2.0% Nb",
+      "carbideProfile": "Fine MC vanadium & niobium carbides (~5.5% vol, no coarse Cr carbides)",
+      "abrasiveReq": "diamond_required",
+      "requiresDiamondOrCbn": true,
+      "baseAngles": {
+        "kitchen_fine": [14, 16],
+        "edc": [16, 18],
+        "outdoor_hard": [18, 21],
+        "repair": [16, 18]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 3.0,
+        "edc": 4.5,
+        "outdoor_hard": 9.3,
+        "repair": 6.5
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 0.5,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "High toughness + fine carbide structure lets MagnaCut hold stable edges down to 14°–16° DPS, but its 4.0% V + 2.0% Nb MC carbides (~2800 HV) still cut cleanest on diamond or CBN."
+    },
+    {
+      "id": "m390",
+      "name": "M390 / 20CV / 204P",
+      "group": "Powder Super-Steels",
+      "hrcRange": "60–62 HRC",
+      "vanadiumPct": 4.0,
+      "compositionSummary": "1.90% C · 20.0% Cr · 4.0% V · 1.0% Mo · 0.6% W",
+      "carbideProfile": "High carbide volume (~22% Cr + MC vanadium carbides)",
+      "abrasiveReq": "diamond_required",
+      "requiresDiamondOrCbn": true,
+      "baseAngles": {
+        "kitchen_fine": [15, 17],
+        "edc": [17, 19],
+        "outdoor_hard": [20, 22],
+        "repair": [17, 19]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 4.5,
+        "edc": 6.5,
+        "outdoor_hard": 9.3,
+        "repair": 6.5
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 1,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "M390, CPM-20CV, and CTS-204P share virtually identical chemistry. Aluminum oxide stones burnish and glaze on their 4% V carbides—use resin/electroplated diamond and stop around F600–F1000 for peak slicing aggression."
+    },
+    {
+      "id": "s30v",
+      "name": "CPM-S30V",
+      "group": "Powder Super-Steels",
+      "hrcRange": "59–61 HRC",
+      "vanadiumPct": 4.0,
+      "compositionSummary": "1.45% C · 14.0% Cr · 4.0% V · 2.0% Mo",
+      "carbideProfile": "~14.5% carbide volume (hard MC vanadium + M7C3 chromium carbides)",
+      "abrasiveReq": "diamond_required",
+      "requiresDiamondOrCbn": true,
+      "baseAngles": {
+        "kitchen_fine": [15, 17],
+        "edc": [17, 19],
+        "outdoor_hard": [19, 22],
+        "repair": [17, 19]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 4.5,
+        "edc": 6.5,
+        "outdoor_hard": 9.3,
+        "repair": 6.5
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 1,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "S30V forms stubborn burrs when ground on soft ceramic stones. Diamond or CBN shears its 4% vanadium carbides cleanly—finish toothy (F600–F800) with light 1µm diamond stropping."
+    },
+    {
+      "id": "s90v",
+      "name": "CPM-S90V",
+      "group": "Powder Super-Steels",
+      "hrcRange": "59–62 HRC",
+      "vanadiumPct": 9.0,
+      "compositionSummary": "2.30% C · 14.0% Cr · 9.0% V · 1.0% Mo",
+      "carbideProfile": "Very high (~22%) vanadium-dominant MC carbide fraction (~2800 HV)",
+      "abrasiveReq": "diamond_required",
+      "requiresDiamondOrCbn": true,
+      "baseAngles": {
+        "kitchen_fine": [15, 17],
+        "edc": [17, 19],
+        "outdoor_hard": [20, 23],
+        "repair": [17, 19]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 4.5,
+        "edc": 9.3,
+        "outdoor_hard": 12.8,
+        "repair": 9.3
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 1,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "At 9.0% vanadium, aluminum oxide waterstones barely scratch the steel matrix while leaving hard VC carbides proud. Diamond or CBN is mandatory; avoid mirror polishing if you want sustained cardboard-slicing bite."
+    },
+    {
+      "id": "s110v",
+      "name": "CPM-S110V",
+      "group": "Powder Super-Steels",
+      "hrcRange": "61–63 HRC",
+      "vanadiumPct": 9.0,
+      "compositionSummary": "2.80% C · 15.25% Cr · 9.0% V · 3.0% Nb · 2.25% Mo · 2.5% Co",
+      "carbideProfile": "Extreme (~27%) MC vanadium & niobium carbide load; low toughness",
+      "abrasiveReq": "diamond_required",
+      "requiresDiamondOrCbn": true,
+      "baseAngles": {
+        "kitchen_fine": [16, 18],
+        "edc": [17, 20],
+        "outdoor_hard": [21, 24],
+        "repair": [18, 20]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 6.5,
+        "edc": 9.3,
+        "outdoor_hard": 12.8,
+        "repair": 9.3
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 1,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "Extreme carbide density causes micro-fracturing under heavy grinding pressure or thin angles. Use light-pressure diamond/CBN stones and finish around F600 (9µm) + 1µm diamond strop for maximum working edge retention."
+    },
+    {
+      "id": "maxamet",
+      "name": "Maxamet",
+      "group": "Powder Super-Steels",
+      "hrcRange": "66–68 HRC",
+      "vanadiumPct": 6.0,
+      "compositionSummary": "2.15% C · 4.75% Cr · 6.0% V · 13.0% W · 10.0% Co",
+      "carbideProfile": "Ultra-hard tungsten + vanadium carbides (~24% vol) at extreme HRC",
+      "abrasiveReq": "diamond_required",
+      "requiresDiamondOrCbn": true,
+      "baseAngles": {
+        "kitchen_fine": [16, 18],
+        "edc": [18, 20],
+        "outdoor_hard": [22, 25],
+        "repair": [18, 20]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 4.5,
+        "edc": 6.5,
+        "outdoor_hard": 9.3,
+        "repair": 6.5
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 1,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "Non-stainless ultra-high-hardness alloy (66–68 HRC). Strictly requires diamond or CBN abrasives, feather-light stone pressure to prevent apex chipping, and zero hard-impact chopping."
+    },
+    {
+      "id": "elmax",
+      "name": "Elmax",
+      "group": "Powder Super-Steels",
+      "hrcRange": "60–62 HRC",
+      "vanadiumPct": 3.0,
+      "compositionSummary": "1.70% C · 18.0% Cr · 3.0% V · 1.0% Mo",
+      "carbideProfile": "Fine PM chromium + vanadium carbides (~18% total vol)",
+      "abrasiveReq": "diamond_preferred",
+      "requiresDiamondOrCbn": false,
+      "baseAngles": {
+        "kitchen_fine": [14, 16],
+        "edc": [16, 18],
+        "outdoor_hard": [19, 21],
+        "repair": [16, 18]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 3.0,
+        "edc": 4.5,
+        "outdoor_hard": 9.3,
+        "repair": 6.5
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 0.5,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "Well-balanced PM stainless with 3.0% V—takes finer edges cleanly than M390/S90V. Diamond or CBN cuts fastest and eliminates burr fatigue; hard ceramic stones work for light touch-ups."
+    },
+    {
+      "id": "vg10",
+      "name": "VG-10",
+      "group": "Japanese Kitchen",
+      "hrcRange": "59–61 HRC",
+      "vanadiumPct": 0.2,
+      "compositionSummary": "1.00% C · 15.0% Cr · 1.0% Mo · 1.5% Co · 0.2% V",
+      "carbideProfile": "Moderate chromium carbides (~10% vol); minimal vanadium",
+      "abrasiveReq": "ceramic_or_diamond",
+      "requiresDiamondOrCbn": false,
+      "baseAngles": {
+        "kitchen_fine": [13, 15],
+        "edc": [16, 18],
+        "outdoor_hard": [19, 21],
+        "repair": [15, 17]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 3.0,
+        "edc": 4.5,
+        "outdoor_hard": 9.3,
+        "repair": 4.5
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 0.5,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "Workhorse Japanese stainless (Shun, Tojiro, Spyderco). Responds cleanly to splash-and-go ceramic stones (Shapton/Naniwa) or resin diamond; watch for lingering wire burrs during final deburring."
+    },
+    {
+      "id": "aogami_super",
+      "name": "Aogami Super (Blue Super)",
+      "group": "Japanese Kitchen",
+      "hrcRange": "62–65 HRC",
+      "vanadiumPct": 0.4,
+      "compositionSummary": "1.45% C · 0.4% Cr · 2.25% W · 0.4% Mo · 0.4% V",
+      "carbideProfile": "High-hardness fine tungsten & iron carbides; non-stainless",
+      "abrasiveReq": "ceramic_or_diamond",
+      "requiresDiamondOrCbn": false,
+      "baseAngles": {
+        "kitchen_fine": [12, 15],
+        "edc": [15, 17],
+        "outdoor_hard": [19, 21],
+        "repair": [14, 16]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 2.0,
+        "edc": 4.5,
+        "outdoor_hard": 9.3,
+        "repair": 3.0
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 0.5,
+        "edc": 0.5,
+        "outdoor_hard": 1,
+        "repair": 0.5
+      },
+      "metallurgyNote": "Hitachi high-carbon tungsten alloy capable of razor-thin 12°–15° DPS edges on laser gyutos. Sharpens crisply on ceramic waterstones (JIS 1000 -> 3000 -> 5000) or fine resin diamond; avoid twisting in bones."
+    },
+    {
+      "id": "shirogami_2",
+      "name": "Shirogami #2 (White #2)",
+      "group": "Japanese Kitchen",
+      "hrcRange": "61–64 HRC",
+      "vanadiumPct": 0.0,
+      "compositionSummary": "1.10% C · <0.2% Si · <0.3% Mn (pure carbon)",
+      "carbideProfile": "Ultra-fine iron cementite only (0% vanadium, 0% chromium)",
+      "abrasiveReq": "ceramic_or_diamond",
+      "requiresDiamondOrCbn": false,
+      "baseAngles": {
+        "kitchen_fine": [11, 14],
+        "edc": [14, 16],
+        "outdoor_hard": [18, 20],
+        "repair": [13, 15]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 1.5,
+        "edc": 3.0,
+        "outdoor_hard": 6.5,
+        "repair": 3.0
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 0.5,
+        "edc": 0.5,
+        "outdoor_hard": 1,
+        "repair": 0.5
+      },
+      "metallurgyNote": "Pure carbon benchmark for effortless sharpening and minimal burr retention. Accepts ultra-acute 11°–14° DPS bevels and high waterstone polishes (JIS 3000–8000) cleanly."
+    },
+    {
+      "id": "x50crmov15",
+      "name": "Wüsthof X50CrMoV15",
+      "group": "Western Kitchen",
+      "hrcRange": "56–58 HRC",
+      "vanadiumPct": 0.15,
+      "compositionSummary": "0.50% C · 15.0% Cr · 0.65% Mo · 0.15% V",
+      "carbideProfile": "Low carbide volume; tough, corrosion-resistant soft German stainless",
+      "abrasiveReq": "ceramic_or_diamond",
+      "requiresDiamondOrCbn": false,
+      "baseAngles": {
+        "kitchen_fine": [14, 16],
+        "edc": [17, 19],
+        "outdoor_hard": [20, 22],
+        "repair": [15, 17]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 6.5,
+        "edc": 9.3,
+        "outdoor_hard": 12.8,
+        "repair": 9.3
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 1,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "Standard German chef steel (Wüsthof, Zwilling, Mercer). Do not over-polish past JIS 2000–3000 (~5–7µm) or the soft apex loses bite on pepper and tomato skins quickly."
+    },
+    {
+      "id": "14c28n",
+      "name": "14C28N",
+      "group": "Western Kitchen",
+      "hrcRange": "58–61 HRC",
+      "vanadiumPct": 0.0,
+      "compositionSummary": "0.62% C · 14.0% Cr · 0.11% N",
+      "carbideProfile": "Ultra-fine chromium nitride/carbide grain (~4% vol); zero vanadium",
+      "abrasiveReq": "ceramic_or_diamond",
+      "requiresDiamondOrCbn": false,
+      "baseAngles": {
+        "kitchen_fine": [13, 15],
+        "edc": [15, 17],
+        "outdoor_hard": [18, 20],
+        "repair": [15, 17]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 3.0,
+        "edc": 4.5,
+        "outdoor_hard": 9.3,
+        "repair": 4.5
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 0.5,
+        "edc": 0.5,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "Alleima/Sandvik nitrogen-alloyed stainless prized for Western chef knives and value EDC folders. Outstanding toughness supports acute 14°–16° DPS bevels and takes keen finishes on any stone."
+    },
+    {
+      "id": "nitro_v",
+      "name": "Nitro-V",
+      "group": "Western Kitchen",
+      "hrcRange": "59–62 HRC",
+      "vanadiumPct": 0.08,
+      "compositionSummary": "0.68% C · 13.0% Cr · 0.11% N · 0.08% V",
+      "carbideProfile": "Very fine martensitic stainless (AEB-L + nitrogen & trace vanadium)",
+      "abrasiveReq": "ceramic_or_diamond",
+      "requiresDiamondOrCbn": false,
+      "baseAngles": {
+        "kitchen_fine": [13, 15],
+        "edc": [15, 17],
+        "outdoor_hard": [18, 20],
+        "repair": [15, 17]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 3.0,
+        "edc": 4.5,
+        "outdoor_hard": 9.3,
+        "repair": 4.5
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 0.5,
+        "edc": 0.5,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "High edge stability with minimal carbide volume. Sharpens rapidly on both ceramic waterstones and resin diamond with very little burr stubbornness."
+    },
+    {
+      "id": "cpm_3v",
+      "name": "CPM-3V",
+      "group": "Budget & Outdoor",
+      "hrcRange": "58–61 HRC",
+      "vanadiumPct": 2.75,
+      "compositionSummary": "0.80% C · 7.5% Cr · 2.75% V · 1.3% Mo",
+      "carbideProfile": "Fine PM MC vanadium carbides (~5% vol); benchmark impact toughness",
+      "abrasiveReq": "diamond_preferred",
+      "requiresDiamondOrCbn": false,
+      "baseAngles": {
+        "kitchen_fine": [14, 16],
+        "edc": [16, 18],
+        "outdoor_hard": [18, 20],
+        "repair": [17, 19]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 4.5,
+        "edc": 6.5,
+        "outdoor_hard": 9.3,
+        "repair": 6.5
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 1,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "Ultra-tough PM tool steel built for hard outdoor use. Because of its 2.75% V carbides, diamond or CBN cuts noticeably cleaner and faster than aluminum oxide waterstones."
+    },
+    {
+      "id": "d2",
+      "name": "D2",
+      "group": "Budget & Outdoor",
+      "hrcRange": "58–61 HRC",
+      "vanadiumPct": 0.9,
+      "compositionSummary": "1.55% C · 12.0% Cr · 0.8% Mo · 0.9% V",
+      "carbideProfile": "Large primary M7C3 chromium carbides (~14% vol); semi-stainless",
+      "abrasiveReq": "diamond_preferred",
+      "requiresDiamondOrCbn": false,
+      "baseAngles": {
+        "kitchen_fine": [16, 18],
+        "edc": [18, 20],
+        "outdoor_hard": [20, 23],
+        "repair": [18, 20]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 6.5,
+        "edc": 9.3,
+        "outdoor_hard": 12.8,
+        "repair": 9.3
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 1,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "Coarse chromium carbides make ingot D2 prone to micro-chipping below 17° DPS and dull rapidly if over-polished. Use diamond stones and stop around F600 (9µm) + 1µm diamond strop."
+    },
+    {
+      "id": "1095",
+      "name": "1095 Carbon",
+      "group": "Budget & Outdoor",
+      "hrcRange": "56–59 HRC",
+      "vanadiumPct": 0.0,
+      "compositionSummary": "0.95% C · 0.40% Mn (simple carbon steel)",
+      "carbideProfile": "Fine iron carbides (0% vanadium); easy field resharpening",
+      "abrasiveReq": "ceramic_or_diamond",
+      "requiresDiamondOrCbn": false,
+      "baseAngles": {
+        "kitchen_fine": [14, 16],
+        "edc": [17, 19],
+        "outdoor_hard": [19, 22],
+        "repair": [18, 20]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 4.5,
+        "edc": 6.5,
+        "outdoor_hard": 12.8,
+        "repair": 9.3
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 1,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "Classic bushcraft & camp carbon steel (ESEE, KA-BAR). Sharpens effortlessly on ceramic, SiC, oilstones, or diamond plates—keep a 19°–22° DPS working bevel for heavy wood work."
+    },
+    {
+      "id": "aus8",
+      "name": "AUS-8",
+      "group": "Budget & Outdoor",
+      "hrcRange": "57–59 HRC",
+      "vanadiumPct": 0.2,
+      "compositionSummary": "0.75% C · 14.0% Cr · 0.2% Mo · 0.2% V",
+      "carbideProfile": "Fine low-volume chromium carbides; tough budget stainless",
+      "abrasiveReq": "ceramic_or_diamond",
+      "requiresDiamondOrCbn": false,
+      "baseAngles": {
+        "kitchen_fine": [15, 17],
+        "edc": [17, 19],
+        "outdoor_hard": [20, 22],
+        "repair": [17, 19]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 6.5,
+        "edc": 9.3,
+        "outdoor_hard": 12.8,
+        "repair": 9.3
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 1,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "Takes a razor edge rapidly on any stone, though softer heat treats tend to fold a gummy burr. Finish with alternating feather-light stone passes and 6–8 strokes on a 1µm strop."
+    },
+    {
+      "id": "8cr13mov",
+      "name": "8Cr13MoV",
+      "group": "Budget & Outdoor",
+      "hrcRange": "56–58 HRC",
+      "vanadiumPct": 0.15,
+      "compositionSummary": "0.80% C · 13.5% Cr · 0.2% Mo · 0.15% V",
+      "carbideProfile": "Budget stainless martensite; moderate edge retention, easy to restore",
+      "abrasiveReq": "ceramic_or_diamond",
+      "requiresDiamondOrCbn": false,
+      "baseAngles": {
+        "kitchen_fine": [16, 18],
+        "edc": [18, 20],
+        "outdoor_hard": [20, 23],
+        "repair": [18, 20]
+      },
+      "idealFinishMicron": {
+        "kitchen_fine": 9.3,
+        "edc": 9.3,
+        "outdoor_hard": 12.8,
+        "repair": 9.3
+      },
+      "preferredStropMicron": {
+        "kitchen_fine": 1,
+        "edc": 1,
+        "outdoor_hard": 1,
+        "repair": 1
+      },
+      "metallurgyNote": "Best kept at a sturdy 18°–20° DPS with a toothy F400–F600 (JIS 800–1500) working finish. Over-thinning or polishing to mirror speeds up edge rolling in daily utility cuts."
+    }
+  ]
+}

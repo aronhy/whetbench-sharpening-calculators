@@ -1,0 +1,42 @@
+{
+  "name": "whetbench-sharpening-calculators",
+  "version": "1.0.0",
+  "description": "Open-source knife sharpening grit conversion (FEPA-F/P, JIS R6001, ANSI/CAMI, Venev OCB, US Mesh, Microns), 18-steel vanadium carbide bevel angle database, and 3D fixed-angle clamp bevel error trigonometry by WhetBench (whetbench.com).",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./grit-converter": "./src/grit-converter.js",
+    "./bevel-geometry": "./src/bevel-geometry.js",
+    "./data/steels-18.json": "./data/steels-18.json",
+    "./data/grit-scales.json": "./data/grit-scales.json"
+  },
+  "files": [
+    "src/",
+    "data/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "knife-sharpening",
+    "whetstone",
+    "grit-conversion",
+    "fepa-f",
+    "jis-r6001",
+    "micron",
+    "fixed-angle-sharpener",
+    "bevel-geometry",
+    "magnacut",
+    "metallurgy",
+    "whetbench"
+  ],
+  "homepage": "https://whetbench.com/calculators/",
+  "author": "WhetBench (https://whetbench.com) · OMNISTACK DIGITAL LLC",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
