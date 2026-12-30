@@ -3,6 +3,7 @@ message: "If you use this software or dataset, please cite it using the metadata
 type: software
 title: "WhetBench Open-Source Knife Sharpening Grit, Vanadium Carbide & 3D Clamp Geometry Library"
 version: "1.0.1"
+doi: "10.5281/zenodo.25786235"
 date-released: "2026-12-30"
 license: MIT
 url: "https://whetbench.com/calculators/"
@@ -34,6 +35,7 @@ preferred-citation:
   type: software
   title: "WhetBench Open-Source Knife Sharpening Grit, Vanadium Carbide & 3D Clamp Geometry Library"
   version: "1.0.1"
+  doi: "10.5281/zenodo.25786235"
   date-released: "2026-12-30"
   year: 2026
   license: MIT
