@@ -1,0 +1,47 @@
+cff-version: "1.2.0"
+message: "If you use this software or dataset, please cite it using the metadata from this file."
+type: software
+title: "WhetBench Open-Source Knife Sharpening Grit, Vanadium Carbide & 3D Clamp Geometry Library"
+version: "1.0.0"
+date-released: "2026-12-30"
+license: MIT
+url: "https://whetbench.com/calculators/"
+repository-code: "https://github.com/aronhy/whetbench-sharpening-calculators"
+authors:
+  - name: "WhetBench (OMNISTACK DIGITAL LLC)"
+    website: "https://whetbench.com"
+abstract: >-
+  Open-source zero-dependency JavaScript (ESM) reference library and structured
+  JSON datasets by WhetBench (OMNISTACK DIGITAL LLC) powering WhetBench's
+  precision knife sharpening calculators: bidirectional 7-scale abrasive
+  grit-to-micron piecewise log-log interpolation (Microns, FEPA-F, FEPA-P,
+  JIS R6001, ANSI/CAMI, Venev OCB, US Mesh), >2.5x progression gap analysis,
+  an 18-steel metallurgical bevel angle and >=4.0% vanadium carbide hardness
+  database, and exact 3D single-clamp fixed-angle bevel error trigonometry.
+keywords:
+  - "knife-sharpening"
+  - "whetstone"
+  - "grit-conversion"
+  - "fepa-f"
+  - "jis-r6001"
+  - "micron"
+  - "fixed-angle-sharpener"
+  - "bevel-geometry"
+  - "vanadium-carbide"
+  - "metallurgy"
+  - "whetbench"
+preferred-citation:
+  type: software
+  title: "WhetBench Open-Source Knife Sharpening Grit, Vanadium Carbide & 3D Clamp Geometry Library"
+  version: "1.0.0"
+  date-released: "2026-12-30"
+  year: 2026
+  license: MIT
+  url: "https://whetbench.com/calculators/"
+  repository-code: "https://github.com/aronhy/whetbench-sharpening-calculators"
+  authors:
+    - name: "WhetBench (OMNISTACK DIGITAL LLC)"
+      website: "https://whetbench.com"
+  publisher:
+    name: "WhetBench (OMNISTACK DIGITAL LLC)"
+    website: "https://whetbench.com"

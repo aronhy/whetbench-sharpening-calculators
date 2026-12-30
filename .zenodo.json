@@ -1,0 +1,51 @@
+{
+  "upload_type": "software",
+  "title": "WhetBench Open-Source Knife Sharpening Grit, Vanadium Carbide & 3D Clamp Geometry Library",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "access_right": "open",
+  "license": "MIT",
+  "description": "Open-source zero-dependency JavaScript (ESM) reference library and structured JSON datasets by WhetBench (OMNISTACK DIGITAL LLC) implementing bidirectional 7-scale abrasive grit-to-micron piecewise log-log interpolation (Microns, FEPA-F, FEPA-P, JIS R6001, ANSI/CAMI, Venev OCB, US Mesh), >2.5x scratch-erasure progression gap detection, an 18-steel metallurgical bevel angle and >=4.0% vanadium carbide hardness (~2,800 HV) database, and exact 3D single-clamp fixed-angle bevel error trigonometry.",
+  "creators": [
+    {
+      "name": "WhetBench",
+      "affiliation": "OMNISTACK DIGITAL LLC"
+    }
+  ],
+  "notes": "Publisher: WhetBench (OMNISTACK DIGITAL LLC) — Live interactive calculators at https://whetbench.com/calculators/ and calibration methodology at https://whetbench.com/methodology/.",
+  "keywords": [
+    "knife-sharpening",
+    "whetstone",
+    "grit-conversion",
+    "fepa-f",
+    "jis-r6001",
+    "micron",
+    "fixed-angle-sharpener",
+    "bevel-geometry",
+    "vanadium-carbide",
+    "metallurgy",
+    "whetbench"
+  ],
+  "related_identifiers": [
+    {
+      "scheme": "url",
+      "identifier": "https://github.com/aronhy/whetbench-sharpening-calculators",
+      "relation": "isSupplementTo"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://whetbench.com/calculators/",
+      "relation": "isSupplementTo"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://whetbench.com/methodology/",
+      "relation": "isDocumentedBy"
+    },
+    {
+      "scheme": "url",
+      "identifier": "https://whetbench.com/llms-full.txt",
+      "relation": "isDocumentedBy"
+    }
+  ]
+}
