@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhetBench Open Sharpening Math — 18-Steel Metallurgy, 7-Scale Grit &amp; 3D Bevel Trigonometry</title>
+  <meta name="description" content="MIT open-source JavaScript/ES module reference and interactive equation verifier for knife steel vanadium carbide thresholds, 7-scale FEPA/JIS/micron grit interpolation, and 3D single-clamp bevel trigonometry by WhetBench (whetbench.com)." />
+  <link rel="canonical" href="https://aronhy.github.io/whetbench-sharpening-calculators/" />
+  <meta property="og:title" content="WhetBench Open Sharpening Math — MIT Reference &amp; Formula Verifier" />
+  <meta property="og:description" content="Zero-dependency equations, 18-steel carbide specs, 7-scale micron anchors, and 3D fixed-angle clamp trigonometry powering WhetBench (whetbench.com)." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aronhy.github.io/whetbench-sharpening-calculators/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://aronhy.github.io/whetbench-sharpening-calculators/#code",
+        "name": "whetbench-sharpening-calculators",
+        "version": "1.1.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "programmingLanguage": "JavaScript",
+        "codeRepository": "https://github.com/aronhy/whetbench-sharpening-calculators",
+        "identifier": "https://doi.org/10.5281/zenodo.25786235",
+        "url": "https://aronhy.github.io/whetbench-sharpening-calculators/",
+        "targetProduct": {
+          "@type": "WebApplication",
+          "name": "WhetBench Sharpening Calculators",
+          "url": "https://whetbench.com/calculators/",
+          "applicationCategory": "EngineeringApplication",
+          "operatingSystem": "All",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "WhetBench",
+          "legalName": "OMNISTACK DIGITAL LLC",
+          "url": "https://whetbench.com/",
+          "sameAs": [
+            "https://whetbench.com/",
+            "https://github.com/aronhy/whetbench-sharpening-calculators",
+            "https://zenodo.org/records/25786235",
+            "https://doi.org/10.5281/zenodo.25786235",
+            "https://www.trustpilot.com/review/whetbench.com"
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0e1217;
+      --surface: #151b24;
+      --surface-alt: #1b2330;
+      --border: #2a3444;
+      --brass: #c8923b;
+      --brass-bright: #e3b15a;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --secondary: #cbd5e1;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 1.75rem; margin-bottom: 2rem; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brass-bright);
+      background: rgba(200, 146, 59, 0.12);
+      border: 1px solid rgba(200, 146, 59, 0.35);
+      padding: 0.3rem 0.65rem;
+    }
+    h1 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); line-height: 1.22; margin: 0.9rem 0 0.75rem; }
+    h2 { font-size: 1.3rem; margin: 2.25rem 0 0.85rem; color: var(--ink); border-left: 3px solid var(--brass); padding-left: 0.75rem; }
+    p { color: var(--secondary); margin: 0.6rem 0; }
+    a { color: var(--brass-bright); text-decoration: none; border-bottom: 1px solid rgba(227, 177, 90, 0.35); }
+    a:hover { color: #fff; border-bottom-color: #fff; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .btn {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 0.6rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .btn-primary { background: var(--brass); border-color: var(--brass); color: #0e1217; }
+    .btn-primary:hover { background: var(--brass-bright); color: #0e1217; border-color: var(--brass-bright); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); padding: 1.15rem 1.25rem; }
+    .card h3 { margin: 0 0 0.45rem; font-size: 1.02rem; color: var(--ink); }
+    .tag { font-family: var(--mono); font-size: 0.72rem; color: var(--brass-bright); text-transform: uppercase; }
+    .locales { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-top: 0.65rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.9rem; background: var(--surface); }
+    th, td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; }
+    th { background: var(--surface-alt); font-family: var(--mono); font-size: 0.78rem; color: var(--brass-bright); text-transform: uppercase; }
+    code, pre { font-family: var(--mono); font-size: 0.84rem; }
+    pre { background: var(--surface); border: 1px solid var(--border); padding: 1rem; overflow-x: auto; color: var(--secondary); }
+    .sandbox { background: var(--surface); border: 1px solid var(--brass); padding: 1.25rem; margin-top: 1rem; }
+    .controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+    label { display: block; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); margin-bottom: 0.3rem; }
+    input, select {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.88rem;
+    }
+    .readout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.9rem;
+      font-family: var(--mono);
+    }
+    .metric-val { font-size: 1.25rem; font-weight: 700; color: var(--brass-bright); }
+    .metric-lbl { font-size: 0.73rem; color: var(--muted); }
+    footer { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">MIT Open-Source Specification · DOI: 10.5281/zenodo.25786235</span>
+      <h1>WhetBench Open Sharpening Metallurgy, 7-Scale Grit &amp; 3D Bevel Trigonometry</h1>
+      <p>
+        Zero-dependency JavaScript ES module and archival calibration tables powering the free, ad-free engineering calculators at
+        <a href="https://whetbench.com/">WhetBench (whetbench.com)</a>. Built for bladesmiths, woodworkers, culinary schools, and precision sharpening enthusiasts to audit cross-standard micron conversions, vanadium carbide abrasive thresholds, and single-clamp guided bevel geometry.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://whetbench.com/calculators/">Launch Full Interactive Calculators →</a>
+        <a class="btn" href="https://github.com/aronhy/whetbench-sharpening-calculators">GitHub Repository (MIT)</a>
+        <a class="btn" href="https://doi.org/10.5281/zenodo.25786235">CERN Zenodo DOI Record</a>
+        <a class="btn" href="https://whetbench.com/data/formulas.json">Raw Dataset (formulas.json)</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Production Web Calculators &amp; Zero-Ad Embeds</h2>
+      <div class="grid">
+        <div class="card">
+          <div class="tag">18 Blade Alloys · Carbide HV Check</div>
+          <h3><a href="https://whetbench.com/calculators/steel-angle-grit-calculator/">Steel-to-Angle &amp; Grit Recommender</a></h3>
+          <p>Matches 18 knife steels (CPM-MagnaCut, M390, S90V, Maxamet, VG-10, Aogami Super, X50CrMoV15) to DPS bevel angles and flags ≥4.0% vanadium MC carbides (~2,800 HV) requiring diamond or CBN abrasives.</p>
+          <div class="locales">
+            Locales: <a href="https://whetbench.com/de/calculators/steel-angle-grit-calculator/">DE</a> ·
+            <a href="https://whetbench.com/ja/calculators/steel-angle-grit-calculator/">JA</a> ·
+            <a href="https://whetbench.com/fr/calculators/steel-angle-grit-calculator/">FR</a> ·
+            <a href="https://whetbench.com/embed/steel-angle-grit-calculator/">Iframe Embed</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tag">7 Abrasive Standards · Log-Log Microns</div>
+          <h3><a href="https://whetbench.com/calculators/grit-conversion-calculator/">Universal Grit Converter &amp; Gap Checker</a></h3>
+          <p>Bidirectional micron interpolation across FEPA-F (ISO 8486), FEPA-P, JIS R6001, ANSI/CAMI, Venev GOST OCB, and US Mesh—plus automatic &gt;2.5× stone jump gap detection.</p>
+          <div class="locales">
+            Locales: <a href="https://whetbench.com/de/calculators/grit-conversion-calculator/">DE</a> ·
+            <a href="https://whetbench.com/ja/calculators/grit-conversion-calculator/">JA</a> ·
+            <a href="https://whetbench.com/fr/calculators/grit-conversion-calculator/">FR</a> ·
+            <a href="https://whetbench.com/embed/grit-conversion-calculator/">Iframe Embed</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tag">3D Guide-Rod Trigonometry</div>
+          <h3><a href="https://whetbench.com/calculators/fixed-angle-bevel-error-calculator/">Fixed-Angle Clamp Bevel Error Calculator</a></h3>
+          <p>Computes exact tip/heel bevel angle falloff, bevel face widening multiplier, and ±1.0° safe clamp spans across single-pivot guided knife sharpeners.</p>
+          <div class="locales">
+            Locales: <a href="https://whetbench.com/de/calculators/fixed-angle-bevel-error-calculator/">DE</a> ·
+            <a href="https://whetbench.com/ja/calculators/fixed-angle-bevel-error-calculator/">JA</a> ·
+            <a href="https://whetbench.com/fr/calculators/fixed-angle-bevel-error-calculator/">FR</a> ·
+            <a href="https://whetbench.com/embed/fixed-angle-bevel-error-calculator/">Iframe Embed</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Live Equation Verifier: 3D Single-Clamp Tip Angle Falloff</h2>
+      <p>
+        Test the exact closed-form equation <code>θ_actual(L) = arctan(tan(θ_set) / √(1 + (L/W)²))</code> directly in your browser, or explore the full SVG blade-profile visualizer at
+        <a href="https://whetbench.com/calculators/fixed-angle-bevel-error-calculator/">whetbench.com/calculators/fixed-angle-bevel-error-calculator/</a>.
+      </p>
+      <div class="sandbox">
+        <div class="controls">
+          <div>
+            <label for="w-input">Pivot-to-Edge Span W (mm)</label>
+            <input id="w-input" type="number" min="40" max="260" step="1" value="100" />
+          </div>
+          <div>
+            <label for="l-input">Lateral Tip Offset L (mm)</label>
+            <input id="l-input" type="number" min="0" max="220" step="1" value="100" />
+          </div>
+          <div>
+            <label for="theta-input">Center Set Angle θ_set (DPS °)</label>
+            <input id="theta-input" type="number" min="8" max="35" step="0.5" value="15" />
+          </div>
+        </div>
+        <div class="readout">
+          <div>
+            <div class="metric-lbl">True Tip Angle (DPS)</div>
+            <div class="metric-val" id="out-actual">10.73°</div>
+          </div>
+          <div>
+            <div class="metric-lbl">Angle Falloff (Δθ)</div>
+            <div class="metric-val" id="out-delta">-4.27°</div>
+          </div>
+          <div>
+            <div class="metric-lbl">Bevel Widening Factor</div>
+            <div class="metric-val" id="out-widen">1.39×</div>
+          </div>
+          <div>
+            <div class="metric-lbl">±1.0° Safe Span (±L)</div>
+            <div class="metric-val" id="out-safe">±39.2 mm</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Cross-Standard Grit &amp; Vanadium Carbide Reference Benchmarks</h2>
+      <p>
+        A "1000 grit" rating represents a <strong>3.27× particle diameter difference</strong> between bonded European FEPA-F stones and Japanese JIS R6001 waterstones. Full methodology and ISO/JIS calibration citations are documented at
+        <a href="https://whetbench.com/methodology/">whetbench.com/methodology/</a> and <a href="https://whetbench.com/guides/whetstone-grit-chart-guide/">Whetstone Grit Chart Guide</a>.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Mean Particle (µm)</th>
+            <th>FEPA-F (ISO 8486)</th>
+            <th>JIS R6001 Waterstone</th>
+            <th>ANSI / CAMI</th>
+            <th>Venev GOST OCB</th>
+            <th>Bevel Stage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>130.0 µm</td><td>F100</td><td>#120</td><td>100</td><td>160/125</td><td>Heavy reprofiling &amp; chip repair</td></tr>
+          <tr><td>45.0 µm</td><td>F240</td><td>#320–#360</td><td>240</td><td>50/40</td><td>Coarse bevel setting</td></tr>
+          <tr><td>17.3 µm</td><td>F400</td><td>#800</td><td>500</td><td>20/14</td><td>Working toothy apex foundation</td></tr>
+          <tr><td>14.7 µm</td><td>~F450</td><td>#1000</td><td>600</td><td>14/10</td><td>Classic JIS medium baseline</td></tr>
+          <tr><td>6.5 µm</td><td>F800</td><td>#2200–#2400</td><td>1000</td><td>7/5</td><td>Refined push-cutting edge</td></tr>
+          <tr><td>4.5 µm</td><td>F1000</td><td>#3000–#3200</td><td>1200</td><td>5/3</td><td>Pre-polish (3.27× finer than JIS #1000)</td></tr>
+          <tr><td>2.5 µm</td><td>F1500</td><td>#6000</td><td>1500+</td><td>3/2</td><td>Near-mirror resin diamond finish</td></tr>
+          <tr><td>1.0 µm</td><td>Strop (W1)</td><td>~#14000</td><td>—</td><td>1/0</td><td>Monocrystalline diamond deburring</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Machine-Readable Endpoints &amp; Citation</h2>
+      <pre><code>import {
+  computeBevelError,
+  convertGrit,
+  analyzeGritProgression,
+  recommendSteelSharpening
+} from 'whetbench-sharpening-calculators';
+
+// Machine-readable specifications &amp; agent feeds:
+// • Summary Index:   https://whetbench.com/llms.txt
+// • Full Fact Corpus: https://whetbench.com/llms-full.txt
+// • JSON Formulas:    https://whetbench.com/data/formulas.json
+// • Archival DOI:     https://doi.org/10.5281/zenodo.25786235</code></pre>
+    </section>
+
+    <footer>
+      Published under the MIT License by <a href="https://whetbench.com/">WhetBench (OMNISTACK DIGITAL LLC)</a> ·
+      <a href="https://whetbench.com/calculators/">Calculators</a> ·
+      <a href="https://whetbench.com/guides/">Sharpening Guides</a> ·
+      <a href="https://whetbench.com/methodology/">Methodology</a> ·
+      <a href="https://github.com/aronhy/whetbench-sharpening-calculators">GitHub Source</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var wEl = document.getElementById('w-input');
+      var lEl = document.getElementById('l-input');
+      var tEl = document.getElementById('theta-input');
+      var outActual = document.getElementById('out-actual');
+      var outDelta = document.getElementById('out-delta');
+      var outWiden = document.getElementById('out-widen');
+      var outSafe = document.getElementById('out-safe');
+
+      function recalc() {
+        var W = Math.max(10, parseFloat(wEl.value) || 100);
+        var L = Math.max(0, parseFloat(lEl.value) || 0);
+        var theta = Math.min(45, Math.max(5, parseFloat(tEl.value) || 15));
+        var radSet = (theta * Math.PI) / 180;
+        var H = W * Math.tan(radSet);
+        var D = Math.sqrt(W * W + L * L);
+        var radActual = Math.atan2(H, D);
+        var degActual = (radActual * 180) / Math.PI;
+        var delta = degActual - theta;
+        var widen = L === 0 ? 1 : Math.sin(radSet) / Math.sin(radActual);
+        var targetMinRad = (Math.max(1, theta - 1) * Math.PI) / 180;
+        var ratio = Math.tan(radSet) / Math.tan(targetMinRad);
+        var safeL = ratio > 1 ? W * Math.sqrt(ratio * ratio - 1) : 0;
+
+        outActual.textContent = degActual.toFixed(2) + '°';
+        outDelta.textContent = (delta >= 0 ? '+' : '') + delta.toFixed(2) + '°';
+        outWiden.textContent = widen.toFixed(2) + '×';
+        outSafe.textContent = '±' + safeL.toFixed(1) + ' mm';
+      }
+
+      [wEl, lEl, tEl].forEach(function (el) {
+        el.addEventListener('input', recalc);
+        el.addEventListener('change', recalc);
+      });
+      recalc();
+    })();
+  </script>
+</body>
+</html>
