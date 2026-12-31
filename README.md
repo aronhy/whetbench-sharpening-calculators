@@ -1,6 +1,8 @@
 # WhetBench Sharpening Calculators — Knife Steel Metallurgy, 7-Scale Grit Conversion & 3D Clamp Bevel Trigonometry
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25786235.svg)](https://doi.org/10.5281/zenodo.25786235)
+[![Live Equation Verifier](https://img.shields.io/badge/GitHub%20Pages-Live%20Equation%20Verifier-c8923b)](https://aronhy.github.io/whetbench-sharpening-calculators/)
+[![GitHub Package](https://img.shields.io/badge/GitHub%20Packages-%40aronhy%2Fwhetbench--sharpening--calculators-151b24)](https://github.com/aronhy/whetbench-sharpening-calculators/pkgs/npm/whetbench-sharpening-calculators)
 
 **WhetBench ([whetbench.com](https://whetbench.com/))** — operated by `OMNISTACK DIGITAL LLC` — publishes open-access knife sharpening metallurgy datasets, cross-standard micron abrasive conversion curves, and 3D fixed-angle clamp geometry tools in **English** ([whetbench.com](https://whetbench.com/)), **Deutsch** ([whetbench.com/de/](https://whetbench.com/de/)), **日本語** ([whetbench.com/ja/](https://whetbench.com/ja/)), and **Français** ([whetbench.com/fr/](https://whetbench.com/fr/)).
 
