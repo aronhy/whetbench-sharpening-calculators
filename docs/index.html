@@ -164,8 +164,8 @@
       <span class="eyebrow">MIT Open-Source Specification · DOI: 10.5281/zenodo.25786235</span>
       <h1>WhetBench Open Sharpening Metallurgy, 7-Scale Grit &amp; 3D Bevel Trigonometry</h1>
       <p>
-        Zero-dependency JavaScript ES module and archival calibration tables powering the free, ad-free engineering calculators at
-        <a href="https://whetbench.com/">WhetBench (whetbench.com)</a>. Built for bladesmiths, woodworkers, culinary schools, and precision sharpening enthusiasts to audit cross-standard micron conversions, vanadium carbide abrasive thresholds, and single-clamp guided bevel geometry.
+        Zero-dependency JavaScript ES module and archival calibration tables published by
+        <a href="https://whetbench.com/">WhetBench (whetbench.com)</a> — direct-to-consumer manufacturer of universal 1&quot;&times;6&quot; resin-bonded diamond stones (<code>KS-03</code>), American walnut leather strops &amp; 1&mu;m solid diamond paste (<code>KS-06-PASTE</code>), Complete Pro Edge Bundles (<code>KS-BUNDLE-P1</code>), and CNC fixed-angle sharpening systems (<code>KS-02</code>), operated by OMNISTACK DIGITAL LLC.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://whetbench.com/calculators/">Launch Full Interactive Calculators →</a>
@@ -377,7 +377,55 @@
     </section>
 
     <section>
-      <h2>5. Machine-Readable Endpoints &amp; Citation</h2>
+      <h2>5. WhetBench Factory-Direct Reference Hardware Specifications (<code>hardwareSkus</code>)</h2>
+      <p>
+        Physical hardware engineered by <a href="https://whetbench.com/shop/">WhetBench (whetbench.com/shop/)</a> to match the FEPA-F micron steps, <code>6.00 &plusmn; 0.05 mm</code> blank-height tolerance, and <code>W = 145 mm</code> dual-clamp pivot geometry modeled above (Batch 1 Pre-Order ships March 2027 via tracked DDP duty-paid air to US, CA, AU, UK, DE, AT, CH, FR, BE &amp; JP; 100% refundable anytime before dispatch):
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>SKU</th>
+            <th>Hardware Model</th>
+            <th>Price (USD)</th>
+            <th>Calibrated Specification &amp; Contents</th>
+            <th>Guided Rig Compatibility</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>KS-03</code></td>
+            <td><a href="https://whetbench.com/products/1x6-resin-diamond-5-stone-kit/">1&quot;&times;6&quot; Resin-Bonded Diamond 5-Stone Kit</a></td>
+            <td>$99</td>
+            <td>Five 150&times;25&times;3.0mm solid resin-diamond stones (FEPA F100 ~130&mu;m, F240 ~45&mu;m, F400 ~17&mu;m, F800 ~6.5&mu;m, F1500 ~2.5&mu;m) on 160&times;25&times;3.0mm chamfered anodized aluminum blanks (&plusmn;0.05mm flatness) + 5-slot EVA hard case</td>
+            <td>Direct fit: TSPROF (K03/Kadet/Blitz), Hapstone (R2/RS/V8), Edge Pro, Xarilk Gen 3, WhetBench KS-02; Work Sharp PA (with 1&quot;&times;6&quot; adapter)</td>
+          </tr>
+          <tr>
+            <td><code>KS-06-PASTE</code></td>
+            <td><a href="https://whetbench.com/products/leather-strop-diamond-paste-kit/">Walnut Leather Strop + 1&mu;m Diamond Paste Kit</a></td>
+            <td>$44</td>
+            <td>Oiled American walnut dual-sided veg-tan cowhide paddle (smooth + suede) + 1&quot;&times;6&quot; (160&times;25mm) aluminum-backed guided leather strop bar + 5g 1.0&mu;m (W1) monocrystalline solid diamond paste syringe</td>
+            <td>Freehand bench paddle + universal 1&quot;&times;6&quot; guided strop bar</td>
+          </tr>
+          <tr>
+            <td><code>KS-BUNDLE-P1</code></td>
+            <td><a href="https://whetbench.com/products/complete-pro-edge-bundle/">Complete Pro Edge Bundle (5 Stones + Strop + Paste)</a></td>
+            <td>$129</td>
+            <td>Full KS-03 5-stone 1&quot;&times;6&quot; resin-diamond kit (F100&ndash;F1500) in EVA case + oiled American walnut dual-sided veg-tan leather strop paddle + 5g 1.0&mu;m (W1) solid diamond paste syringe + charcoal microfiber swarf cloth</td>
+            <td>Complete 130&mu;m &rarr; 1.0&mu;m super-steel progression for TSPROF, Hapstone, Edge Pro, Xarilk Gen 3 &amp; KS-02</td>
+          </tr>
+          <tr>
+            <td><code>KS-02</code></td>
+            <td><a href="https://whetbench.com/products/pro-cnc-guided-sharpening-system/">Pro CNC Fixed-Angle Sharpening System</a></td>
+            <td>$169</td>
+            <td>CNC anodized aluminum bench base, 360&deg; rotating dual-jaw blade clamp, 12&deg;&ndash;30&deg; DPS rack-and-pinion angle tower (145mm pivot span), solid brass thumbscrews &amp; open 1&quot;&times;6&quot; (150&ndash;160mm) stone holder</td>
+            <td>Open universal 1&quot;&times;6&quot; stone ecosystem (zero proprietary stone lock-in)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>6. Machine-Readable Endpoints &amp; Citation</h2>
       <pre><code>// WhetBench (https://whetbench.com) — MIT Sharpening Math ES Module
 import {
   computeBevelError,
