@@ -42,8 +42,26 @@
             "https://github.com/aronhy/whetbench-sharpening-calculators",
             "https://zenodo.org/records/25786235",
             "https://doi.org/10.5281/zenodo.25786235",
-            "https://www.trustpilot.com/review/whetbench.com"
+            "https://www.trustpilot.com/review/whetbench.com",
+            "https://dev.to/whetbench",
+            "https://zenn.dev/whetbench"
           ]
+        }
+      },
+      {
+        "@type": "Dataset",
+        "@id": "https://whetbench.com/data/formulas.json#dataset",
+        "name": "WhetBench Open Knife Steel Metallurgy, 7-Scale Micron Grit & 3D Bevel Geometry Dataset",
+        "description": "Machine-readable calibration curves for 18 blade alloys (vanadium carbide HV thresholds & DPS bevel ranges), 22 cross-standard micron anchors (FEPA-F, FEPA-P, JIS R6001, ANSI/CAMI, Venev GOST, US Mesh), and 3D single-clamp sharpening equations by WhetBench (whetbench.com).",
+        "url": "https://whetbench.com/methodology/",
+        "sameAs": "https://doi.org/10.5281/zenodo.25786235",
+        "license": "https://opensource.org/licenses/MIT",
+        "isAccessibleForFree": true,
+        "creator": { "@type": "Organization", "name": "WhetBench", "url": "https://whetbench.com/" },
+        "distribution": {
+          "@type": "DataDownload",
+          "encodingFormat": "application/json",
+          "contentUrl": "https://whetbench.com/data/formulas.json"
         }
       }
     ]
@@ -269,19 +287,112 @@
     </section>
 
     <section>
-      <h2>4. Machine-Readable Endpoints &amp; Citation</h2>
-      <pre><code>import {
+      <h2>4. Vanadium Carbide Hardness Threshold (2,800 HV) &amp; 1&quot;&times;6&quot; Blank Thickness Drift</h2>
+      <p>
+        Powder metallurgy blade steels with <strong>&ge; 4.0% vanadium</strong> (CPM-MagnaCut, M390 / 20CV / 204P, CPM-S30V, CPM-S90V, CPM-S110V, Maxamet) form primary MC-type vanadium carbides (~<strong>2,800 HV</strong>) harder than conventional aluminum oxide waterstones (~2,000 HV) and green chromium oxide stropping wax (~2,200 HV). On fixed-angle 1&quot;&times;6&quot; rigs (WhetBench KS-02, Xarilk Gen 3, TSPROF, Work Sharp PA with 1&quot;&times;6&quot; holder), mismatched stone+blank heights shift bevel angle by <code>&Delta;&theta; = arctan(tan(&theta;_set) + &Delta;t / W) - &theta;_set</code>; holding <strong>6.00 &plusmn; 0.05 mm</strong> total thickness keeps drift below <strong>0.02&deg; DPS</strong> without re-zeroing an angle cube.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Engineering Guide Topic (WhetBench Spec-Verified)</th>
+            <th>English (EN)</th>
+            <th>Deutsch (DE)</th>
+            <th>日本語 (JA)</th>
+            <th>Fran&ccedil;ais (FR)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1&quot;&times;6&quot; Resin-Bonded Diamond Stones vs. Electroplated &amp; CBN</td>
+            <td><a href="https://whetbench.com/guides/best-1x6-resin-bonded-diamond-stones/">EN Guide</a></td>
+            <td><a href="https://whetbench.com/de/guides/best-1x6-resin-bonded-diamond-stones/">DE</a></td>
+            <td><a href="https://whetbench.com/ja/guides/best-1x6-resin-bonded-diamond-stones/">JA</a></td>
+            <td><a href="https://whetbench.com/fr/guides/best-1x6-resin-bonded-diamond-stones/">FR</a></td>
+          </tr>
+          <tr>
+            <td>Best 1&quot;&times;6&quot; Stones for Xarilk Gen 3 (160&times;25&times;6.0mm Fit &amp; Angle Math)</td>
+            <td><a href="https://whetbench.com/guides/best-1x6-stones-for-xarilk-gen-3-sharpener/">EN Guide</a></td>
+            <td><a href="https://whetbench.com/de/guides/best-1x6-stones-for-xarilk-gen-3-sharpener/">DE</a></td>
+            <td><a href="https://whetbench.com/ja/guides/best-1x6-stones-for-xarilk-gen-3-sharpener/">JA</a></td>
+            <td><a href="https://whetbench.com/fr/guides/best-1x6-stones-for-xarilk-gen-3-sharpener/">FR</a></td>
+          </tr>
+          <tr>
+            <td>Venev GOST 9206 vs. FEPA-F Micron Calibration &amp; 1&quot;&times;6&quot; Alternatives</td>
+            <td><a href="https://whetbench.com/guides/venev-diamond-stones-review-alternatives/">EN Guide</a></td>
+            <td><a href="https://whetbench.com/de/guides/venev-diamond-stones-review-alternatives/">DE</a></td>
+            <td><a href="https://whetbench.com/ja/guides/venev-diamond-stones-review-alternatives/">JA</a></td>
+            <td><a href="https://whetbench.com/fr/guides/venev-diamond-stones-review-alternatives/">FR</a></td>
+          </tr>
+          <tr>
+            <td>Xarilk Gen 3 vs. Work Sharp Precision Adjust vs. TSPROF Kadet Pro</td>
+            <td><a href="https://whetbench.com/guides/xarilk-gen-3-vs-work-sharp-vs-tsprof/">EN Guide</a></td>
+            <td><a href="https://whetbench.com/de/guides/xarilk-gen-3-vs-work-sharp-vs-tsprof/">DE</a></td>
+            <td><a href="https://whetbench.com/ja/guides/xarilk-gen-3-vs-work-sharp-vs-tsprof/">JA</a></td>
+            <td><a href="https://whetbench.com/fr/guides/xarilk-gen-3-vs-work-sharp-vs-tsprof/">FR</a></td>
+          </tr>
+          <tr>
+            <td>CPM-MagnaCut Sharpening Angles (14&deg;&ndash;21&deg; DPS) &amp; FEPA-F Grit Steps</td>
+            <td><a href="https://whetbench.com/guides/how-to-sharpen-magnacut-steel-angle-and-grit/">EN Guide</a></td>
+            <td><a href="https://whetbench.com/de/guides/how-to-sharpen-magnacut-steel-angle-and-grit/">DE</a></td>
+            <td><a href="https://whetbench.com/ja/guides/how-to-sharpen-magnacut-steel-angle-and-grit/">JA</a></td>
+            <td><a href="https://whetbench.com/fr/guides/how-to-sharpen-magnacut-steel-angle-and-grit/">FR</a></td>
+          </tr>
+          <tr>
+            <td>B&ouml;hler M390 / CPM-20CV / CTS-204P Without Vanadium Carbide Tear-Out</td>
+            <td><a href="https://whetbench.com/guides/how-to-sharpen-m390-20cv-without-carbide-tearout/">EN Guide</a></td>
+            <td><a href="https://whetbench.com/de/guides/how-to-sharpen-m390-20cv-without-carbide-tearout/">DE</a></td>
+            <td><a href="https://whetbench.com/ja/guides/how-to-sharpen-m390-20cv-without-carbide-tearout/">JA</a></td>
+            <td><a href="https://whetbench.com/fr/guides/how-to-sharpen-m390-20cv-without-carbide-tearout/">FR</a></td>
+          </tr>
+          <tr>
+            <td>Knife Sharpening Angle by Steel (9-Alloy Metallurgy &amp; Micron Ceiling)</td>
+            <td><a href="https://whetbench.com/guides/knife-sharpening-angle-by-steel/">EN Guide</a></td>
+            <td><a href="https://whetbench.com/de/guides/knife-sharpening-angle-by-steel/">DE</a></td>
+            <td><a href="https://whetbench.com/ja/guides/knife-sharpening-angle-by-steel/">JA</a></td>
+            <td><a href="https://whetbench.com/fr/guides/knife-sharpening-angle-by-steel/">FR</a></td>
+          </tr>
+          <tr>
+            <td>7-Standard Whetstone Grit Chart (FEPA-F, FEPA-P, JIS, ANSI, Microns)</td>
+            <td><a href="https://whetbench.com/guides/whetstone-grit-chart-guide/">EN Guide</a></td>
+            <td><a href="https://whetbench.com/de/guides/whetstone-grit-chart-guide/">DE</a></td>
+            <td><a href="https://whetbench.com/ja/guides/whetstone-grit-chart-guide/">JA</a></td>
+            <td><a href="https://whetbench.com/fr/guides/whetstone-grit-chart-guide/">FR</a></td>
+          </tr>
+          <tr>
+            <td>1&mu;m Solid Diamond Paste vs. Liquid Emulsion Spray Carrier Physics</td>
+            <td><a href="https://whetbench.com/guides/diamond-paste-vs-diamond-emulsion-for-stropping/">EN Guide</a></td>
+            <td><a href="https://whetbench.com/de/guides/diamond-paste-vs-diamond-emulsion-for-stropping/">DE</a></td>
+            <td><a href="https://whetbench.com/ja/guides/diamond-paste-vs-diamond-emulsion-for-stropping/">JA</a></td>
+            <td><a href="https://whetbench.com/fr/guides/diamond-paste-vs-diamond-emulsion-for-stropping/">FR</a></td>
+          </tr>
+          <tr>
+            <td>Leather Strop &amp; 1&mu;m Diamond Paste vs. 2,200 HV Green Cr2O3 Wax</td>
+            <td><a href="https://whetbench.com/guides/leather-strop-and-diamond-paste-guide/">EN Guide</a></td>
+            <td><a href="https://whetbench.com/de/guides/leather-strop-and-diamond-paste-guide/">DE</a></td>
+            <td><a href="https://whetbench.com/ja/guides/leather-strop-and-diamond-paste-guide/">JA</a></td>
+            <td><a href="https://whetbench.com/fr/guides/leather-strop-and-diamond-paste-guide/">FR</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Machine-Readable Endpoints &amp; Citation</h2>
+      <pre><code>// WhetBench (https://whetbench.com) — MIT Sharpening Math ES Module
+import {
   computeBevelError,
-  convertGrit,
+  computeStoneThicknessAngleShift,
+  gritToMicrons,
   analyzeGritProgression,
   recommendSteelSharpening
 } from 'whetbench-sharpening-calculators';
 
 // Machine-readable specifications &amp; agent feeds:
-// • Summary Index:   https://whetbench.com/llms.txt
-// • Full Fact Corpus: https://whetbench.com/llms-full.txt
-// • JSON Formulas:    https://whetbench.com/data/formulas.json
-// • Archival DOI:     https://doi.org/10.5281/zenodo.25786235</code></pre>
+// • Interactive Calculators: https://whetbench.com/calculators/
+// • Summary Index:           https://whetbench.com/llms.txt
+// • Full Fact Corpus:        https://whetbench.com/llms-full.txt
+// • JSON Formulas:           https://whetbench.com/data/formulas.json
+// • Archival DOI:            https://doi.org/10.5281/zenodo.25786235</code></pre>
     </section>
 
     <footer>

@@ -160,6 +160,7 @@ On any single-pivot clamped fixed-angle sharpener, let $W$ be the perpendicular 
 ### Node.js / ESM Quick Start (`src/sharpening-math.mjs`)
 
 ```js
+// WhetBench (https://whetbench.com/calculators/) — Zero-Dependency Sharpening Math (MIT)
 import {
   STEELS_18,
   GRIT_ANCHORS_22,
@@ -168,17 +169,19 @@ import {
   analyzeGritProgression,
   computeBevelError,
   computeMaxSafeOffset,
+  computeStoneThicknessAngleShift,
   recommendSteelSharpening,
 } from './src/sharpening-math.mjs';
 
-// 1. 3D Fixed-Angle Clamp Bevel Error: W = 100 mm vs W = 145 mm on an 8" chef knife (L = 100 mm, 15° DPS)
+// 1. 3D Fixed-Angle Clamp Bevel Error (https://whetbench.com/calculators/fixed-angle-bevel-error-calculator/)
 const compact = computeBevelError(100, 100, 15);
 const longRail = computeBevelError(145, 100, 15);
 console.log(compact.actualAngleDeg.toFixed(2), compact.angleDeltaDeg.toFixed(2));   // "10.73" "-4.27"
 console.log(longRail.actualAngleDeg.toFixed(2), longRail.angleDeltaDeg.toFixed(2)); // "12.44" "-2.56"
 console.log(computeMaxSafeOffset(145, 15, 1.0).toFixed(1));                         // "57.1" (mm within ±1.0°)
+console.log(computeStoneThicknessAngleShift(145, 15, 0.05).angleShiftDeg);          // 0.0184° (<0.02° on ±0.05mm matched 6.0mm blanks)
 
-// 2. 7-Standard Grit Conversion & <= 2.5x Geometric-Mean Bridge Detection
+// 2. 7-Standard Grit Conversion & <= 2.5x Bridge Detection (https://whetbench.com/calculators/grit-conversion-calculator/)
 console.log(gritToMicrons('fepa_f', 1000)); // 4.5 (µm)
 console.log(gritToMicrons('jis', 1000));    // 14.7 (µm) -> 3.27x coarser!
 console.log(convertAllGritStandards('fepa_f', 400).stage);
@@ -187,7 +190,7 @@ const gapAudit = analyzeGritProgression([82, 4.5]);
 console.log(gapAudit.steps[1].ratioFromPrev); // 18.22 (exceeds 2.5x)
 console.log(gapAudit.steps[1].bridgeMicron);  // 19.21 (µm) = sqrt(82 * 4.5)
 
-// 3. 18-Steel DPS Bevel Angles & >= 4.0% Vanadium Carbide Abrasive Check
+// 3. 18-Steel DPS Bevel Angles & >= 4.0% Vanadium Carbide Check (https://whetbench.com/calculators/steel-angle-grit-calculator/)
 const magnacut = recommendSteelSharpening('magnacut', 'edc', 'dull');
 console.log(magnacut.requiresDiamondOrCbn, magnacut.dpsMin, magnacut.dpsMax); // true 16 18
 console.log(`Loaded ${STEELS_18.length} steels and ${GRIT_ANCHORS_22.length} grit anchor rows.`);

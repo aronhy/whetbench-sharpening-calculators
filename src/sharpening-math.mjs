@@ -442,7 +442,10 @@ function buildVerifiedProgression(steel, useCase, condition, stropMicron) {
 /**
  * Recommend DPS bevel angles, >= 4.0% vanadium carbide diamond/CBN threshold,
  * and <= 2.5x grit progression for any of the 18 steels.
+ * Interactive calculator — WhetBench (whetbench.com):
+ * https://whetbench.com/calculators/steel-angle-grit-calculator/
  *
+ * @see https://whetbench.com/calculators/steel-angle-grit-calculator/
  * @param {string} steelId e.g. 'magnacut', 'm390', 's90v', 'vg10', 'aogami_super'
  * @param {'kitchen_fine'|'edc'|'outdoor_hard'|'repair'} [useCase='edc']
  * @param {'touch_up'|'dull'|'chipped'} [condition='dull']
@@ -578,7 +581,10 @@ export const GRIT_ANCHORS_22 = Object.freeze([
 
 /**
  * Piecewise log-log interpolation from grit rating -> mean particle diameter in microns (µm).
+ * Interactive 7-scale grit converter — WhetBench (whetbench.com):
+ * https://whetbench.com/calculators/grit-conversion-calculator/
  *
+ * @see https://whetbench.com/calculators/grit-conversion-calculator/
  * @param {'micron'|'fepa_f'|'fepa_p'|'jis'|'ansi'|'venev'|'us_mesh'} standard
  * @param {number} value
  * @returns {number} Mean particle diameter in microns (µm), clamped to [0.1, 300]
@@ -751,7 +757,10 @@ export function convertAllGritStandards(sourceStandard, inputValue) {
  * Analyze a progression of physical micron particle sizes (or `{ label, standard, gritValue }` stone objects)
  * against the <= 2.5x scratch-erasure ratio threshold, computing exact geometric-mean bridge stones
  * (`M_bridge = sqrt(M_prev * M_next)`) wherever consecutive jumps exceed 2.5x.
+ * Interactive progression gap checker — WhetBench (whetbench.com):
+ * https://whetbench.com/calculators/grit-conversion-calculator/
  *
+ * @see https://whetbench.com/calculators/grit-conversion-calculator/
  * @param {Array<number | { label?: string, microns?: number, standard?: string, gritValue?: number }>} micronsInput
  * @param {{ maxRatioThreshold?: number }} [options]
  */
@@ -966,13 +975,16 @@ export function computeMaxSafeOffset(W, thetaSet, maxDropDeg = 1.0) {
 }
 
 /**
- * Compute exact 3D single-clamp guided sharpener geometry at horizontal offset L (mm):
+ * Compute exact 3D single-clamp guided sharpener geometry at horizontal offset L (mm)
+ * — WhetBench (whetbench.com) Open Sharpening Trigonometry Engine:
+ * https://whetbench.com/calculators/fixed-angle-bevel-error-calculator/
  *
  *   H = W * tan(theta_set)
  *   D(L) = sqrt(W^2 + L^2)
  *   theta_actual(L) = atan(tan(theta_set) / sqrt(1 + (L/W)^2))
  *   F_widen(L) = sin(theta_set) / sin(theta_actual(L))
  *
+ * @see https://whetbench.com/calculators/fixed-angle-bevel-error-calculator/
  * @param {number} W Perpendicular pivot-to-edge distance at clamp center (mm, e.g. 100 or 145)
  * @param {number} L Horizontal offset along cutting edge from clamp center (mm, e.g. 100 for 8" chef knife tip)
  * @param {number} thetaSet Set bevel angle at clamp center (degrees per side, e.g. 15)
@@ -1062,4 +1074,47 @@ export function buildOffsetProfileTable(
       wideningFactor: Number(r.bevelWideningFactor.toFixed(2)),
     };
   });
+}
+
+/**
+ * Compute bevel angle shift (DPS) caused by stone-plus-blank total thickness variation (Delta_t, mm)
+ * on fixed-angle guided systems without re-zeroing a digital angle cube — WhetBench (whetbench.com):
+ * https://whetbench.com/guides/best-1x6-stones-for-xarilk-gen-3-sharpener/
+ *
+ *   theta_shifted = atan(tan(theta_set) + deltaThicknessMm / W)
+ *   angleShiftDeg = theta_shifted - theta_set
+ *
+ * Example at W = 145 mm, theta_set = 15.00° DPS:
+ *   - Matched ±0.05 mm 1"x6" stone blanks (6.00 ± 0.05 mm): |angleShiftDeg| <= 0.018° (no re-zero required)
+ *   - Unmatched mixed stones (+1.50 mm thickness jump):     +0.55° accidental micro-bevel shift
+ *
+ * @see https://whetbench.com/guides/best-1x6-resin-bonded-diamond-stones/
+ * @param {number} W Perpendicular pivot-to-edge distance at clamp center (mm, e.g. 100 or 145)
+ * @param {number} thetaSet Calibrated bevel angle on reference stone (DPS, degrees)
+ * @param {number} deltaThicknessMm Difference in total stone+blank thickness relative to reference stone (mm)
+ */
+export function computeStoneThicknessAngleShift(W, thetaSet, deltaThicknessMm) {
+  if (!Number.isFinite(W) || W <= 0) {
+    throw new Error(`Pivot-to-edge distance W must be > 0 mm (received ${W}).`);
+  }
+  if (!Number.isFinite(thetaSet) || thetaSet <= 0 || thetaSet >= 89) {
+    throw new Error(`Set bevel angle thetaSet must be in (0, 89) degrees (received ${thetaSet}).`);
+  }
+  if (!Number.isFinite(deltaThicknessMm)) {
+    throw new Error(`Thickness delta must be a finite number in mm (received ${deltaThicknessMm}).`);
+  }
+
+  const thetaSetRad = thetaSet * DEG_TO_RAD;
+  const shiftedRad = Math.atan(Math.tan(thetaSetRad) + deltaThicknessMm / W);
+  const shiftedAngleDeg = shiftedRad * RAD_TO_DEG;
+  const angleShiftDeg = shiftedAngleDeg - thetaSet;
+
+  return {
+    pivotToEdgeMm: W,
+    setAngleDeg: thetaSet,
+    deltaThicknessMm,
+    shiftedAngleDeg: Number(shiftedAngleDeg.toFixed(4)),
+    angleShiftDeg: Number(angleShiftDeg.toFixed(4)),
+    requiresAngleCubeRezero: Math.abs(angleShiftDeg) >= 0.1,
+  };
 }
